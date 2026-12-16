@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// TestWordCount fails on the seed: WordCount has an off-by-one.
+// TestWordCount guards against the seeded off-by-one in WordCount.
 func TestWordCount(t *testing.T) {
 	for _, c := range []struct {
 		in   string
@@ -33,6 +33,7 @@ func TestRun(t *testing.T) {
 	}{
 		{"version", []string{"--version"}, "", 0, "e2e-project 0.1.0\n", ""},
 		{"version ignores stdin", []string{"--version"}, "a b c", 0, "e2e-project 0.1.0\n", ""},
+		{"wordcount", []string{"wordcount"}, "a b c\n", 0, "3\n", ""},
 		{"no args", nil, "", 2, "", "usage:"},
 		{"unknown command", []string{"nope"}, "", 2, "", `unknown command "nope"`},
 		{"misspelled flag", []string{"--versions"}, "", 2, "", `unknown command "--versions"`},

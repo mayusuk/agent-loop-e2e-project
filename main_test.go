@@ -53,3 +53,20 @@ func TestWordCount(t *testing.T) {
 		}
 	}
 }
+
+func TestStats(t *testing.T) {
+	cases := []struct{ in, want string }{
+		{"", "lines=0 words=0 bytes=0\n"},
+		{"hello world\n", "lines=1 words=2 bytes=12\n"},
+		{"a b\nc\nd e f\n", "lines=3 words=6 bytes=12\n"},
+	}
+	for _, c := range cases {
+		var out, errOut bytes.Buffer
+		if code := run([]string{"stats"}, strings.NewReader(c.in), &out, &errOut); code != 0 {
+			t.Fatalf("code %d", code)
+		}
+		if out.String() != c.want {
+			t.Errorf("stats(%q) = %q, want %q", c.in, out.String(), c.want)
+		}
+	}
+}

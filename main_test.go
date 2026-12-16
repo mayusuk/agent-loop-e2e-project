@@ -38,3 +38,20 @@ func TestRunVersionFlag(t *testing.T) {
 		t.Errorf("exit %d, stdout %q", code, out.String())
 	}
 }
+
+func TestWordCount(t *testing.T) {
+	cases := []struct {
+		in   string
+		want int
+	}{
+		{"", 0},
+		{"   \n\t", 0},
+		{"one", 1},
+		{"one two  three\nfour\tfive ", 5},
+	}
+	for _, c := range cases {
+		if got := WordCount(c.in); got != c.want {
+			t.Errorf("WordCount(%q) = %d, want %d", c.in, got, c.want)
+		}
+	}
+}

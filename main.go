@@ -32,6 +32,15 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 		}
 		fmt.Fprintln(out, WordCount(string(b)))
 		return 0
+	case "stats":
+		b, err := io.ReadAll(in)
+		if err != nil {
+			fmt.Fprintln(errOut, err)
+			return 1
+		}
+		s := string(b)
+		fmt.Fprintf(out, "lines=%d words=%d bytes=%d\n", LineCount(s), WordCount(s), len(b))
+		return 0
 	default:
 		fmt.Fprintf(errOut, "unknown command %q\n", args[0])
 		return 2
@@ -41,4 +50,14 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 // WordCount returns the number of words in s.
 func WordCount(s string) int {
 	return len(strings.Fields(s))
+}
+
+// LineCount returns the number of lines in s. Every newline ends a line,
+// and trailing text without a final newline counts as one more line.
+func LineCount(s string) int {
+	n := strings.Count(s, "\n")
+	if s != "" && !strings.HasSuffix(s, "\n") {
+		n++
+	}
+	return n
 }

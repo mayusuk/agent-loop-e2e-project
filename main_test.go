@@ -6,7 +6,8 @@ import (
 	"testing"
 )
 
-// TestWordCount fails on the seed: WordCount has an off-by-one.
+// TestWordCount checks WordCount counts every whitespace-separated word
+// (regression test for the off-by-one in issue #26).
 func TestWordCount(t *testing.T) {
 	for _, c := range []struct {
 		in   string
@@ -19,6 +20,31 @@ func TestWordCount(t *testing.T) {
 	} {
 		if got := WordCount(c.in); got != c.want {
 			t.Errorf("WordCount(%q) = %d, want %d", c.in, got, c.want)
+		}
+	}
+}
+
+// TestRunWordCount checks the wordcount command reports the full count
+// end to end, not one word too few.
+func TestRunWordCount(t *testing.T) {
+	for _, c := range []struct {
+		in   string
+		want string
+	}{
+		{"", "0\n"},
+		{"one", "1\n"},
+		{"one two three\n", "3\n"},
+		{"\tleading and trailing  \n\n", "3\n"},
+	} {
+		var out, errOut bytes.Buffer
+		if code := run([]string{"wordcount"}, strings.NewReader(c.in), &out, &errOut); code != 0 {
+			t.Fatalf("run(wordcount) on %q = %d, want 0; stderr %q", c.in, code, errOut.String())
+		}
+		if out.String() != c.want {
+			t.Errorf("run(wordcount) on %q stdout = %q, want %q", c.in, out.String(), c.want)
+		}
+		if errOut.Len() != 0 {
+			t.Errorf("run(wordcount) on %q stderr = %q, want empty", c.in, errOut.String())
 		}
 	}
 }

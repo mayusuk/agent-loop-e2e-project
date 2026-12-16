@@ -8,6 +8,8 @@ import (
 	"strings"
 )
 
+const version = "0.1.0"
+
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
 }
@@ -18,6 +20,9 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 		return 2
 	}
 	switch args[0] {
+	case "--version":
+		fmt.Fprintln(out, "e2e-project "+version)
+		return 0
 	case "wordcount":
 		b, err := io.ReadAll(in)
 		if err != nil {

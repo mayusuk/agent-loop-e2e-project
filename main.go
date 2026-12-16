@@ -8,16 +8,22 @@ import (
 	"strings"
 )
 
+// version is the release version printed by --version.
+const version = "0.1.0"
+
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
 }
 
 func run(args []string, in io.Reader, out, errOut io.Writer) int {
 	if len(args) == 0 {
-		fmt.Fprintln(errOut, "usage: e2e-project wordcount")
+		fmt.Fprintln(errOut, "usage: e2e-project [--version] wordcount")
 		return 2
 	}
 	switch args[0] {
+	case "--version":
+		fmt.Fprintf(out, "e2e-project %s\n", version)
+		return 0
 	case "wordcount":
 		b, err := io.ReadAll(in)
 		if err != nil {
@@ -34,10 +40,5 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 
 // WordCount returns the number of words in s.
 func WordCount(s string) int {
-	// Seeded bug (release-gate issue 2): the count is one too low.
-	n := len(strings.Fields(s)) - 1
-	if n < 0 {
-		return 0
-	}
-	return n
+	return len(strings.Fields(s))
 }

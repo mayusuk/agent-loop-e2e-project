@@ -38,3 +38,18 @@ func TestRunVersionFlagPrintsVersion(t *testing.T) {
 		t.Errorf("exit %d, stdout %q", code, out.String())
 	}
 }
+
+func TestWordCount(t *testing.T) {
+	cases := map[string]int{
+		"":                       0,
+		"   \n\t":                0,
+		"hello":                  1,
+		"a b  c":                 3,
+		" one\ttwo\nthree four ": 4,
+	}
+	for in, want := range cases {
+		if got := WordCount(in); got != want {
+			t.Errorf("WordCount(%q) = %d, want %d", in, got, want)
+		}
+	}
+}

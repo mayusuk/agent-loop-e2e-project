@@ -38,7 +38,7 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 	}
 }
 
-// WordCount returns the number of words in s.
+// WordCount returns the number of whitespace-separated words in s.
 func WordCount(s string) int {
 	return len(strings.Fields(s))
 }

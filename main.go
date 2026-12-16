@@ -34,10 +34,5 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 
 // WordCount returns the number of words in s.
 func WordCount(s string) int {
-	// Seeded bug (release-gate issue 2): the count is one too low.
-	n := len(strings.Fields(s)) - 1
-	if n < 0 {
-		return 0
-	}
-	return n
+	return len(strings.Fields(s))
 }

@@ -2,7 +2,7 @@ package main
 
 import "testing"
 
-// TestWordCount fails on the seed: WordCount has an off-by-one.
+// TestWordCount checks WordCount counts whitespace-separated words.
 func TestWordCount(t *testing.T) {
 	for _, c := range []struct {
 		in   string

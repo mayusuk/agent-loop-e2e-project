@@ -24,6 +24,20 @@ func TestRunRejectsAnUnknownCommand(t *testing.T) {
 	}
 }
 
+func TestRunVersionPrintsTheVersion(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := run([]string{"--version"}, strings.NewReader(""), &out, &errOut)
+	if code != 0 {
+		t.Errorf("exit %d, want 0", code)
+	}
+	if got, want := out.String(), "e2e-project 0.1.0\n"; got != want {
+		t.Errorf("stdout %q, want %q", got, want)
+	}
+	if errOut.Len() != 0 {
+		t.Errorf("stderr %q, want empty", errOut.String())
+	}
+}
+
 func TestWordCountOfEmptyInputIsZero(t *testing.T) {
 	for _, in := range []string{"", "  \n\t"} {
 		if got := WordCount(in); got != 0 {

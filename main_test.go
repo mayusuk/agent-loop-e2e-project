@@ -37,7 +37,6 @@ func TestRunOtherCommands(t *testing.T) {
 	}
 }
 
-// TestWordCount fails on the seed: WordCount has an off-by-one.
 func TestWordCount(t *testing.T) {
 	for _, c := range []struct {
 		in   string

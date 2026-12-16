@@ -6,9 +6,7 @@ import (
 	"testing"
 )
 
-// The seed's tests pass, so its main is green like a real project's. The
-// wordcount off-by-one (release-gate issue 2) has no test yet: the issue asks
-// for the fix and its regression test.
+// The seed's tests pass, so its main is green like a real project's.
 
 func TestRunWithoutACommandPrintsUsage(t *testing.T) {
 	var out, errOut bytes.Buffer
@@ -43,5 +41,41 @@ func TestWordCountOfEmptyInputIsZero(t *testing.T) {
 		if got := WordCount(in); got != 0 {
 			t.Errorf("WordCount(%q) = %d, want 0", in, got)
 		}
+	}
+}
+
+func TestWordCount(t *testing.T) {
+	tests := []struct {
+		name string
+		in   string
+		want int
+	}{
+		{"empty", "", 0},
+		{"only whitespace", " \t\n\r\v\f ", 0},
+		{"one word", "hello", 1},
+		{"one word with surrounding whitespace", "  hello\n", 1},
+		{"several words, single spaces", "the quick brown fox", 4},
+		{"several words, mixed whitespace", "the\tquick  brown\n\nfox \r\n jumps\v over\f", 6},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := WordCount(tt.in); got != tt.want {
+				t.Errorf("WordCount(%q) = %d, want %d", tt.in, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestRunWordcountPrintsTheCount(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := run([]string{"wordcount"}, strings.NewReader("one two\tthree\n"), &out, &errOut)
+	if code != 0 {
+		t.Errorf("exit %d, want 0", code)
+	}
+	if got, want := out.String(), "3\n"; got != want {
+		t.Errorf("stdout %q, want %q", got, want)
+	}
+	if errOut.Len() != 0 {
+		t.Errorf("stderr %q, want empty", errOut.String())
 	}
 }

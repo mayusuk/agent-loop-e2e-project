@@ -61,7 +61,7 @@ func TestStatsSubcommand(t *testing.T) {
 	cases := map[string]string{
 		"":                  "lines=0 words=0 bytes=0",
 		"hello world\n":     "lines=1 words=2 bytes=12",
-		"a b\nc\n\nd e f\n": "lines=4 words=6 bytes=14",
+		"a b\nc\n\nd e f\n": "lines=4 words=6 bytes=13",
 		"no newline":        "lines=1 words=2 bytes=10",
 	}
 	for in, want := range cases {

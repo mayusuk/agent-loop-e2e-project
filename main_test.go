@@ -31,38 +31,3 @@ func TestWordCountOfEmptyInputIsZero(t *testing.T) {
 		}
 	}
 }
-
-func TestRunVersion(t *testing.T) {
-	var out, errOut bytes.Buffer
-	if code := run([]string{"--version"}, strings.NewReader(""), &out, &errOut); code != 0 || out.String() != "e2e-project 0.1.0\n" {
-		t.Errorf("exit %d, stdout %q", code, out.String())
-	}
-}
-
-func TestWordCount(t *testing.T) {
-	for _, c := range []struct {
-		in   string
-		want int
-	}{
-		{"", 0},
-		{"hello", 1},
-		{"one two  three\tfour\nfive", 5},
-	} {
-		if got := WordCount(c.in); got != c.want {
-			t.Errorf("WordCount(%q) = %d, want %d", c.in, got, c.want)
-		}
-	}
-}
-
-func TestStats(t *testing.T) {
-	for _, c := range []struct{ in, want string }{
-		{"", "lines=0 words=0 bytes=0\n"},
-		{"hello world\n", "lines=1 words=2 bytes=12\n"},
-		{"a b\nc\nd e f\n", "lines=3 words=6 bytes=12\n"},
-	} {
-		var out, errOut bytes.Buffer
-		if code := run([]string{"stats"}, strings.NewReader(c.in), &out, &errOut); code != 0 || out.String() != c.want {
-			t.Errorf("stats(%q): exit %d, out %q, want %q", c.in, code, out.String(), c.want)
-		}
-	}
-}

@@ -8,8 +8,6 @@ import (
 	"strings"
 )
 
-const version = "0.1.0"
-
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
 }
@@ -20,9 +18,6 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 		return 2
 	}
 	switch args[0] {
-	case "--version":
-		fmt.Fprintln(out, "e2e-project "+version)
-		return 0
 	case "wordcount":
 		b, err := io.ReadAll(in)
 		if err != nil {
@@ -30,15 +25,6 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 			return 1
 		}
 		fmt.Fprintln(out, WordCount(string(b)))
-		return 0
-	case "stats":
-		b, err := io.ReadAll(in)
-		if err != nil {
-			fmt.Fprintln(errOut, err)
-			return 1
-		}
-		s := string(b)
-		fmt.Fprintf(out, "lines=%d words=%d bytes=%d\n", strings.Count(s, "\n"), WordCount(s), len(b))
 		return 0
 	default:
 		fmt.Fprintf(errOut, "unknown command %q\n", args[0])
@@ -48,5 +34,10 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 
 // WordCount returns the number of words in s.
 func WordCount(s string) int {
-	return len(strings.Fields(s))
+	// Seeded bug (release-gate issue 2): the count is one too low.
+	n := len(strings.Fields(s)) - 1
+	if n < 0 {
+		return 0
+	}
+	return n
 }

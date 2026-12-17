@@ -56,3 +56,21 @@ func TestWordCount(t *testing.T) {
 		}
 	}
 }
+
+func TestStatsSubcommand(t *testing.T) {
+	cases := map[string]string{
+		"":                  "lines=0 words=0 bytes=0",
+		"hello world\n":     "lines=1 words=2 bytes=12",
+		"a b\nc\n\nd e f\n": "lines=4 words=6 bytes=14",
+		"no newline":        "lines=1 words=2 bytes=10",
+	}
+	for in, want := range cases {
+		var out, errOut bytes.Buffer
+		if code := run([]string{"stats"}, strings.NewReader(in), &out, &errOut); code != 0 {
+			t.Fatalf("code %d", code)
+		}
+		if got := strings.TrimSpace(out.String()); got != want {
+			t.Errorf("%q: got %q want %q", in, got, want)
+		}
+	}
+}

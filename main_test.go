@@ -73,3 +73,52 @@ func TestRunWordCountPrintsCount(t *testing.T) {
 		t.Errorf("stdout %q, want %q", got, want)
 	}
 }
+
+func TestStats(t *testing.T) {
+	tests := []struct {
+		name string
+		in   string
+		want string
+	}{
+		{"empty", "", "lines=0 words=0 bytes=0"},
+		{"one line", "hello world\n", "lines=1 words=2 bytes=12"},
+		{"one line without trailing newline", "hello world", "lines=1 words=2 bytes=11"},
+		{"several lines", "one two\nthree\n\nfour five six\n", "lines=4 words=6 bytes=29"},
+		{"several lines last unterminated", "a b\nc", "lines=2 words=3 bytes=5"},
+		{"multibyte counts bytes", "héllo\n", "lines=1 words=1 bytes=7"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := Stats(tt.in); got != tt.want {
+				t.Errorf("Stats(%q) = %q, want %q", tt.in, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestRunStatsPrintsCounts(t *testing.T) {
+	tests := []struct {
+		name string
+		in   string
+		want string
+	}{
+		{"empty", "", "lines=0 words=0 bytes=0\n"},
+		{"one line", "one two\tthree\n", "lines=1 words=3 bytes=14\n"},
+		{"several lines", "a b\nc\nd e f\n", "lines=3 words=6 bytes=12\n"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var out, errOut bytes.Buffer
+			code := run([]string{"stats"}, strings.NewReader(tt.in), &out, &errOut)
+			if code != 0 {
+				t.Errorf("exit %d, want 0", code)
+			}
+			if got := out.String(); got != tt.want {
+				t.Errorf("stdout %q, want %q", got, tt.want)
+			}
+			if errOut.Len() != 0 {
+				t.Errorf("stderr %q, want empty", errOut.String())
+			}
+		})
+	}
+}

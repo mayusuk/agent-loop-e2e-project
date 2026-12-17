@@ -41,3 +41,18 @@ func TestVersionFlag(t *testing.T) {
 		t.Fatalf("output = %q, want %q", got, want)
 	}
 }
+
+func TestWordCount(t *testing.T) {
+	cases := map[string]int{
+		"":                 0,
+		"   \n\t":          0,
+		"one":              1,
+		"a b  c":           3,
+		"a\tb\nc \r\n d\t": 4,
+	}
+	for in, want := range cases {
+		if got := WordCount(in); got != want {
+			t.Errorf("WordCount(%q) = %d, want %d", in, got, want)
+		}
+	}
+}

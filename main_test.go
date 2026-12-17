@@ -38,3 +38,21 @@ func TestRunVersionFlagPrintsVersion(t *testing.T) {
 		t.Errorf("exit %d, stdout %q", code, out.String())
 	}
 }
+
+func TestWordCount(t *testing.T) {
+	tests := []struct {
+		name string
+		in   string
+		want int
+	}{
+		{"empty", "", 0},
+		{"one word", "hello", 1},
+		{"several words", "a b  c", 3},
+		{"mixed whitespace", " one\ttwo\nthree \r\n four ", 4},
+	}
+	for _, tt := range tests {
+		if got := WordCount(tt.in); got != tt.want {
+			t.Errorf("%s: WordCount(%q) = %d, want %d", tt.name, tt.in, got, tt.want)
+		}
+	}
+}

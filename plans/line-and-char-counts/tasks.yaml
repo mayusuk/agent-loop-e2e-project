@@ -1,0 +1,13 @@
+version: 1
+plan: line-and-char-counts
+tasks:
+  - key: lines-subcommand
+    type: feature
+    title: Add a lines subcommand that counts lines on standard input
+    body: tasks/lines-subcommand.md
+    depends_on: []
+  - key: chars-subcommand
+    type: feature
+    title: Add a chars subcommand that counts characters (runes) on standard input
+    body: tasks/chars-subcommand.md
+    depends_on: [lines-subcommand]

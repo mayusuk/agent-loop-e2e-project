@@ -1,0 +1,14 @@
+version: 1
+plan: line-char-counts
+tasks:
+  - key: lines-subcommand
+    type: feature
+    title: Add a `lines` subcommand that prints the number of lines on stdin
+    body: tasks/lines-subcommand.md
+    depends_on: []
+  - key: chars-subcommand
+    type: feature
+    title: Add a `chars` subcommand that prints the number of characters (runes) on stdin
+    body: tasks/chars-subcommand.md
+    depends_on:
+      - lines-subcommand

@@ -17,6 +17,17 @@ func TestRunWithoutACommandPrintsUsage(t *testing.T) {
 	}
 }
 
+func TestRunUsageMentionsVersionFlag(t *testing.T) {
+	var out, errOut bytes.Buffer
+	run(nil, strings.NewReader(""), &out, &errOut)
+	if got, want := errOut.String(), "usage: e2e-project [--version] wordcount\n"; got != want {
+		t.Errorf("stderr %q, want %q", got, want)
+	}
+	if out.Len() != 0 {
+		t.Errorf("stdout %q, want empty", out.String())
+	}
+}
+
 func TestRunRejectsAnUnknownCommand(t *testing.T) {
 	var out, errOut bytes.Buffer
 	if code := run([]string{"nope"}, strings.NewReader(""), &out, &errOut); code != 2 || !strings.Contains(errOut.String(), `unknown command "nope"`) {

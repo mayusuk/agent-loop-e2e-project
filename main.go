@@ -17,7 +17,7 @@ func main() {
 
 func run(args []string, in io.Reader, out, errOut io.Writer) int {
 	if len(args) == 0 {
-		fmt.Fprintln(errOut, "usage: e2e-project wordcount")
+		fmt.Fprintln(errOut, "usage: e2e-project [--version] wordcount")
 		return 2
 	}
 	switch args[0] {

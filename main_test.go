@@ -31,3 +31,13 @@ func TestWordCountOfEmptyInputIsZero(t *testing.T) {
 		}
 	}
 }
+
+func TestVersionFlag(t *testing.T) {
+	var out, errOut bytes.Buffer
+	if code := run([]string{"--version"}, strings.NewReader(""), &out, &errOut); code != 0 {
+		t.Fatalf("exit code = %d", code)
+	}
+	if got := out.String(); got != "e2e-project 0.1.0\n" {
+		t.Fatalf("output = %q", got)
+	}
+}

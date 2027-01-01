@@ -2,8 +2,10 @@ package main
 
 import (
 	"bytes"
+	"errors"
 	"strings"
 	"testing"
+	"testing/iotest"
 )
 
 func TestRunWithoutACommandPrintsUsage(t *testing.T) {
@@ -32,6 +34,38 @@ func TestRunWordcountPrintsTheCount(t *testing.T) {
 	var out, errOut bytes.Buffer
 	code := run([]string{"wordcount"}, strings.NewReader("one two\nthree\n"), &out, &errOut)
 	if code != 0 || out.String() != "3\n" || errOut.Len() != 0 {
+		t.Errorf("exit %d, stdout %q, stderr %q", code, out.String(), errOut.String())
+	}
+}
+
+func TestRunStatsPrintsTheCounts(t *testing.T) {
+	tests := []struct {
+		name string
+		in   string
+		want string
+	}{
+		{"empty", "", "lines=0 words=0 bytes=0\n"},
+		{"one line", "one two\n", "lines=1 words=2 bytes=8\n"},
+		{"one line without a trailing newline", "one two", "lines=1 words=2 bytes=7\n"},
+		{"several lines", "one two\n\nthree\n", "lines=3 words=3 bytes=15\n"},
+		{"several lines without a trailing newline", "one\ntwo", "lines=2 words=2 bytes=7\n"},
+		{"multibyte character", "h\u00e9llo\n", "lines=1 words=1 bytes=7\n"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var out, errOut bytes.Buffer
+			code := run([]string{"stats"}, strings.NewReader(tt.in), &out, &errOut)
+			if code != 0 || out.String() != tt.want || errOut.Len() != 0 {
+				t.Errorf("exit %d, stdout %q, stderr %q, want stdout %q", code, out.String(), errOut.String(), tt.want)
+			}
+		})
+	}
+}
+
+func TestRunStatsReportsAReadError(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := run([]string{"stats"}, iotest.ErrReader(errors.New("read failed")), &out, &errOut)
+	if code != 1 || out.Len() != 0 || errOut.String() != "read failed\n" {
 		t.Errorf("exit %d, stdout %q, stderr %q", code, out.String(), errOut.String())
 	}
 }

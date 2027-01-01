@@ -31,6 +31,19 @@ func run(args []string, in io.Reader, out, errOut io.Writer) int {
 		}
 		fmt.Fprintln(out, WordCount(string(b)))
 		return 0
+	case "stats":
+		b, err := io.ReadAll(in)
+		if err != nil {
+			fmt.Fprintln(errOut, err)
+			return 1
+		}
+		s := string(b)
+		lines := strings.Count(s, "\n")
+		if s != "" && !strings.HasSuffix(s, "\n") {
+			lines++
+		}
+		fmt.Fprintf(out, "lines=%d words=%d bytes=%d\n", lines, WordCount(s), len(b))
+		return 0
 	default:
 		fmt.Fprintf(errOut, "unknown command %q\n", args[0])
 		return 2

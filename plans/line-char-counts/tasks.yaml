@@ -1,0 +1,13 @@
+version: 1
+plan: line-char-counts
+tasks:
+  - key: lines
+    type: feature
+    title: Add a lines subcommand
+    body: tasks/lines.md
+    depends_on: []
+  - key: chars
+    type: feature
+    title: Add a chars subcommand
+    body: tasks/chars.md
+    depends_on: [lines]
